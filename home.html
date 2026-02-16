@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <div class="hearts" aria-hidden="true"></div>
+  <script>
+  if (sessionStorage.getItem("auth_ok") !== "1") {
+    window.location.replace("index.html");
+  }
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120518" />
+  <title>Soundess • 20th Birthday</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Top progress bar -->
+    <div id="progress-container" aria-hidden="true">
+      <div id="progress-bar"></div>
+    </div>
+
+    <!-- Audio controls -->
+    <div id="audio-controls" aria-label="Audio controls">
+      <button id="muteBtn" title="Mute / Unmute" aria-label="Mute / Unmute">🔊</button>
+
+      <div id="volumeWrap" aria-label="Volume">
+        <span id="volIcon" aria-hidden="true">🔈</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="50" aria-label="Volume slider" />
+        <span id="volPercent">50%</span>
+      </div>
+    </div>
+
+    <audio id="bg-music" src="bg-music.mp3" loop preload="auto"></audio>
+
+    <!-- Tiny hint for mobile -->
+    <div class="swipe-hint" id="swipe-hint" aria-hidden="true">
+      Swipe left / right to change pages ✨
+    </div>
+
+    <div id="pages-wrapper">
+      <!-- PAGE 1 Badge -->
+      <div class="badge badge-1">
+        For <span>Soundess Maallem</span> • 20th Birthday 🎂
+      </div>
+
+      <!-- PAGE 1 -->
+      <section class="page active" id="page1" aria-label="Page 1">
+        <div class="page-inner">
+          <div class="top-area">
+            <h1 class="big-title">Hello, Zawjati 🤍</h1>
+            <p class="subtitle">
+              I made this little world for you… a soft place where every page is a reminder that you are loved,
+              deeply and endlessly. ❤️
+            </p>
+
+            <div class="love-divider" aria-hidden="true">✦ ✦ ✦</div>
+          </div>
+
+          <div class="page-nav">
+            <button class="btn primary next-btn" data-next="2">
+              𝘾𝙤𝙣𝙩𝙞𝙣𝙪𝙚 𝙩𝙤 𝙋𝘼𝙂𝙀 2 ✨
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 Badge -->
+      <div class="badge badge-2">
+        For <span>Soundess Maallem</span> • 20th Birthday 🎂
+      </div>
+
+      <!-- PAGE 2 -->
+      <section class="page page--cake" id="page2" aria-label="Page 2">
+        <div class="page-inner">
+          <div class="top-area">
+            <div class="string-lights" id="string-lights" aria-hidden="true">
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+              <span class="bulb"></span>
+            </div>
+
+            <p class="cake-message" id="cake-message">
+              Hey my pretty wifey… come closer 💗  
+              I lit this moment just for you ✨
+            </p>
+
+            <div class="love-divider" aria-hidden="true">— ✦ ✦ ✦ —</div>
+
+            <br>
+            <br>
+
+            <!-- ✅ Only Page 2 changed below: more realistic cake + 2 candles + blow UI -->
+            <div class="cake-wrapper">
+              <div class="cake" id="cake">
+                <div class="plate"></div>
+
+                <div class="cake-shadow"></div>
+
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top"></div>
+
+                <div class="icing"></div>
+                <div class="drip drip1"></div>
+                <div class="drip drip2"></div>
+                <div class="drip drip3"></div>
+
+                <div class="sprinkles" aria-hidden="true"></div>
+
+                <!-- Two candles -->
+                <div class="candle candle-1">
+                  <div class="wick"></div>
+                  <div class="flame"></div>
+                </div>
+
+                <div class="candle candle-2">
+                  <div class="wick"></div>
+                  <div class="flame"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blow-to-extinguish UI -->
+            <div class="blow-ui" id="blow-ui">
+              <div class="blow-title">Blow the candles 🕯️🕯️</div>
+              <div class="blow-sub" id="blow-sub">
+                Tap start, allow microphone, then blow into your mic 💨
+              </div>
+
+              <div class="blow-actions">
+                <button class="btn primary blow-btn" id="blowStart">Start mic ✨</button>
+                <button class="btn secondary blow-btn" id="blowStop" disabled>Stop</button>
+              </div>
+
+              <div class="blow-meter" aria-hidden="true">
+                <div class="blow-meter-fill" id="blowMeterFill"></div>
+              </div>
+
+              <div class="blow-status" id="blow-status">Waiting…</div>
+            </div>
+
+            <div class="soft-line" id="wish-line">
+              Make a wish… I’m wishing for you and me, always. 🕊️
+            </div>
+          </div>
+
+          <div class="page-nav">
+            <button class="btn secondary next-btn" data-next="1">⬅𝙂𝙊 𝘽𝘼𝘾𝙆</button>
+            <button class="btn primary next-btn" data-next="3">𝙋𝘼𝙂𝙀 3 ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3 Badge -->
+      <div class="badge badge-3">
+        For <span>Soundess Maallem</span> • 20th Birthday 🎂
+      </div>
+
+      <!-- PAGE 3 -->
+      <section class="page" id="page3" aria-label="Page 3">
+        <div class="page-inner">
+          <div class="top-area">
+            <h2 class="page-title">🎉 Happy Birthday, Habibti!</h2>
+            <div class="message-box gradient-box">
+              <p>You are not just my favorite person… 🥰💖</p>
+              <p>You are my peace 🕊️, my home 🏡, my safest feeling 🤍✨.</p>
+              <p>
+                <p>
+                  Even from far away 🌍, your love reaches me like a warm hug 🤗💗, 
+                  and it reminds me that I’m never alone 🌙🫶.
+                </p>
+              </div>
+
+            <div class="tiny-love">
+              I’m proud of you. I’m grateful for you. I’m yours. ❤️
+            </div>
+          </div>
+
+          <div class="page-nav">
+            <button class="btn secondary next-btn" data-next="2">⬅𝙂𝙊 𝘽𝘼𝘾𝙆</button>
+            <button class="btn primary next-btn" data-next="4">𝙋𝘼𝙂𝙀 4 ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4 Badge -->
+      <div class="badge badge-4">
+        For <span>Soundess Maallem</span> • 20th Birthday 🎂
+      </div>
+
+      <!-- PAGE 4 -->
+      <section class="page page--hearts" id="page4" aria-label="Page 4">
+        <div class="floating-hearts" aria-hidden="true">
+          <span class="heart heart-1">❤</span>
+          <span class="heart heart-2">❤</span>
+          <span class="heart heart-3">❤</span>
+          <span class="heart heart-4">❤</span>
+          <span class="heart heart-5">❤</span>
+          <span class="heart heart-6">❤</span>
+          <span class="heart heart-7">❤</span>
+        </div>
+
+        <div class="page-inner page-inner--wide">
+          <div class="top-area">
+            <h2 class="page-title">Few Paragraph for you, you can never forget. 💗</h2>
+
+            <div class="page4-card">
+              <div class="page4-inner">
+                <div class="page4-left">
+                  <div class="page4-title" id="reason-title">Your heart 🫶</div>
+                  <div class="reason-counter" id="reason-counter">1 / 4</div>
+                </div>
+
+                <div class="page4-right">
+                  <div class="page4-text" id="reason-text">
+                    You have the softest heart I’ve ever known. You love so purely,
+                    so sincerely… and being loved by you is the most beautiful feeling in the world.
+                  </div>
+                </div>
+
+                <button class="page4-next-reason-btn" id="reason-next" aria-label="Next reason">
+                  ▶
+                </button>
+              </div>
+            </div>
+
+            <div class="soft-line">
+              You’re not just special… you’re rare. 🌙
+            </div>
+          </div>
+
+          <div class="page-nav">
+            <button class="btn secondary next-btn" data-next="3">⬅𝙂𝙊 𝘽𝘼𝘾𝙆</button>
+            <button class="btn primary next-btn" data-next="5">𝙋𝘼𝙂𝙀 5 ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5 Badge -->
+      <div class="badge badge-5">
+        For <span>Soundess Maallem</span> • 20th Birthday 🎂
+      </div>
+
+      <!-- PAGE 5 -->
+      <section class="page" id="page5" aria-label="Page 5">
+        <div class="page-inner">
+          <div class="top-area">
+            <h2 class="page-title">My wish with you 🤍</h2>
+
+            <div class="wish-card">
+              <img src="couple page 5.jpg" class="wish-image" alt="A photo of us (replace this file)" />
+              <p class="wish-text">
+                My wish is simple…  
+                A life where I get to love you loudly and protect you quietly,  
+                in every season, in every version of us. 🕊️
+              </p>
+            </div>
+
+          </div>
+
+          <div class="page-nav">
+            <button class="btn secondary next-btn" data-next="4">⬅𝙂𝙊 𝘽𝘼𝘾𝙆</button>
+            <button class="btn secondary next-btn" data-next="6">LET’S SEE SOME BEAUTIFUL MEMORIES OF US 📸</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6 Badge -->
+      <div class="badge badge-6">
+        For <span>Soundess Maallem</span> • 20th Birthday 🎂
+      </div>
+
+      <!-- PAGE 6 -->
+      <section class="page" id="page6" aria-label="Page 6">
+        <div class="page-inner">
+          <div class="top-area">
+            <h2 class="page-title">Some beautiful memories of us 📸</h2>
+
+            <div class="memory-slider" id="memory-slider" aria-label="Memory slider">
+              <div class="memory-slide active"><img src="soun-sameer.jpg" alt="Memory 1" /></div>
+              <div class="memory-slide"><img src="soundess-sameer.jpg" alt="Memory 2" /></div>
+              <div class="memory-slide"><img src="sou-sam call.jpg" alt="Memory 3" /></div>
+              <div class="memory-slide"><img src="soun-sam cute.jpg" alt="Memory 4" /></div>
+
+              <button class="slider-btn slider-prev" id="slider-prev" aria-label="Previous photo">‹</button>
+              <button class="slider-btn slider-next" id="slider-next" aria-label="Next photo">›</button>
+
+              <div class="slider-dots" id="slider-dots" aria-label="Slider dots"></div>
+            </div>
+
+          </div>
+
+          <div class="page-nav">
+            <button class="btn secondary next-btn" data-next="5">⬅𝙂𝙊 𝘽𝘼𝘾𝙆</button>
+            <button class="btn secondary next-btn" data-next="7">ONE LAST THING 💌</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 7 Badge -->
+      <div class="badge badge-7">
+        For <span>Soundess Maallem</span> • 20th Birthday 🎂
+      </div>
+
+      <!-- PAGE 7 -->
+      <section class="page" id="page7" aria-label="Page 7">
+        <div class="page-inner">
+          <div class="top-area">
+            <h2 class="page-title">My Birthday Wish For You 💌</h2>
+
+            <div class="love-divider" aria-hidden="true">— ✦ ✦ ✦ —</div>
+
+            <div class="scroll-box">
+              <p>𝙇𝘼𝙎𝙏 𝘽𝙐𝙏 𝙉𝙊𝙏 𝙇𝙀𝘼𝙎𝙏, 𝙃𝘼𝙋𝙋𝙔 𝘽𝙄𝙍𝙏𝙃𝘿𝘼𝙔 𝙈𝙔 𝘽𝙀𝘼𝙐𝙏𝙄𝙁𝙐𝙇 𝙋𝙍𝙄𝙉𝘾𝙀𝙎𝙎 👑🎂✨, 𝙔𝘼 𝙃𝘼𝙔𝘼𝙏𝙄، 𝙔𝘼 𝙊𝙈𝙍𝙄، 𝙔𝘼 𝙍𝙊𝙐𝙃𝙄، 𝙔𝘼 𝘼𝙈𝙄𝙍𝘼𝙏𝙄، 𝙔𝘼 𝙈𝘼𝙇𝙄𝙆𝙏𝙄، 𝙔𝘼 𝙃𝘼𝘽𝙄𝘽𝙏𝙄، 𝙔𝘼 𝙌𝘼𝙇𝘽𝙄، 𝙔𝘼 𝙉𝙊𝙐𝙍 𝘼𝙄𝙉𝙄، 𝙔𝘼 𝘿𝙊𝙐𝙉𝙔𝘼𝙔𝘼، 𝙔𝘼 𝙂𝙃𝘼𝙇𝙄𝘼، 𝙔𝘼 𝙎𝙐𝙆𝘼𝙍𝙄، 𝙔𝘼 𝘽𝘼𝘽𝙔، 𝙔𝘼 𝘾𝙐𝙏𝙄𝙀، 𝙔𝘼 𝙌𝙈𝘼𝙍𝙄، 𝙔𝘼 𝘼𝙇𝙇 𝙈𝙔 𝙇𝙊𝙑𝙀 😘😘💘💗💕</p>
+              <p>
+                If I could gift you something bigger than gold 💛✨, it would be the way I will love you… gently 🌷, consistently 🔒, and forever ♾️💖.
+              </p>
+              <p>
+                You deserve the softest life 🕊️, the safest love 🛡️❤️, and a heart that never gets tired of choosing you 💍✨.
+              </p>
+              <p>
+                And that heart… will always be mine. 🤍🔐
+              </p>
+            </div>
+
+            <p class="closing-note">
+              Happy 20th Birthday, my Zawjati, my Habibti, my forever. ❤️
+            </p>
+          </div>
+
+          <div class="page-nav">
+            <button class="btn secondary next-btn" data-next="6">⬅𝙂𝙊 𝘽𝘼𝘾𝙆</button>
+            <button class="btn primary next-btn" data-next="1">Back to Start ✨</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

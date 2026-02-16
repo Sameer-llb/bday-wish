@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#120518" />
+  <title>Private Access</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="badge">🔒 Private</div>
+      <h1 class="title">Enter Password</h1>
+      <p class="subtitle">This page is protected.</p>
+
+      <form id="loginForm" class="form" autocomplete="off">
+        <label class="field">
+          <span class="label">Password</span>
+          <div class="inputRow">
+            <input id="password" type="password" placeholder="••••••••••" required />
+            <button class="iconBtn" type="button" id="togglePw" aria-label="Show password">👁</button>
+          </div>
+        </label>
+
+        <button class="btn" type="submit">
+          <span>Unlock</span>
+          <span class="spark" aria-hidden="true">✦</span>
+        </button>
+      </form>
+
+      <p id="message" class="message" aria-live="polite"></p>
+
+      <div class="hint">
+        <span class="dot"></span>
+        <span>Tip: keep it secret ✨</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
